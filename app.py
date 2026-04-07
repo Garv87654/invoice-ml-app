@@ -84,7 +84,7 @@ to support budgeting, forecasting, and vendor negotiations.
     if submit_freight:
         input_data = {
             "Quantity": [quantity],
-            "Dollars": [dollars]
+            "Invoice_Dollars": [dollars]
         }
 
         prediction = predict_freight_cost(input_data)['Predicted_Freight']

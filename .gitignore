@@ -14,3 +14,5 @@ Thumbs.db
 
 # Optional (if large / not needed)
 *.log
+
+data/*.db
