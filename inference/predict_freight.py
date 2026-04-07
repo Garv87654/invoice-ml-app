@@ -14,24 +14,19 @@ def load_model(model_path: str = MODEL_PATH):
 
 
 def predict_freight_cost(input_data):
-    """
-    Predict freight cost for new vendor invoices.
+    import pickle
+    import pandas as pd
 
-    Parameters
-    ----------
-    input_data : dict
+    # Load model
+    model = pickle.load(open("models/predict_freight_model.pkl", "rb"))
 
-    Returns
-    -------
-    pd.DataFrame with predicted freight cost
-    """
-    model = load_model()
+    # Convert input to DataFrame
+    input_df = pd.DataFrame(input_data)
 
-    input_df = pd.DataFrame([input_data])
-
-    # Ensure correct column order & names
+    # 🚨 IMPORTANT: Force correct column order
     input_df = input_df[['Quantity', 'Invoice_Dollars']]
 
+    # Prediction
     input_df['Predicted_Freight'] = model.predict(input_df).round()
 
     return input_df
